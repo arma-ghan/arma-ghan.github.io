@@ -9,18 +9,22 @@ function getFaviconHref(scheme: "light" | "dark") {
   return scheme === "dark" ? DARK_UI_FAVICON : LIGHT_UI_FAVICON;
 }
 
-function getFaviconLink() {
-  return (
-    document.querySelector<HTMLLinkElement>("#site-favicon") ??
-    document.querySelector<HTMLLinkElement>('link[rel="icon"]')
+function getFaviconLinks() {
+  return Array.from(
+    document.querySelectorAll<HTMLLinkElement>(
+      'link[rel="icon"], link[rel="shortcut icon"]',
+    ),
   );
 }
 
 function setFaviconHref(href: string) {
-  const link = getFaviconLink();
-  if (!link) return;
-  if (link.getAttribute("href") === href) return;
-  link.setAttribute("href", href);
+  const links = getFaviconLinks();
+  if (links.length === 0) return;
+
+  for (const link of links) {
+    if (link.getAttribute("href") === href) continue;
+    link.setAttribute("href", href);
+  }
 }
 
 export function getBrowserColorScheme(): "light" | "dark" {

@@ -57,7 +57,7 @@ function getDockIconClass(isDark: boolean, active = false) {
 
 function getDockClass(isDark: boolean) {
   return cn(
-    "pointer-events-auto relative mx-auto w-fit gap-1 rounded-[16px] p-2 outline-none",
+    "pointer-events-auto relative mx-auto w-fit max-w-[calc(100vw-1.5rem)] gap-0.5 rounded-[16px] p-1.5 outline-none touch-manipulation sm:gap-1 sm:p-2",
     isDark
       ? "border-0 bg-[hsl(240_5%_13%)] shadow-[0_12px_40px_rgba(0,0,0,0.45)] backdrop-blur-xl"
       : "border border-neutral-200/90 bg-white shadow-[0_8px_30px_rgba(15,23,42,0.1),0_2px_6px_rgba(15,23,42,0.06)]",
@@ -89,7 +89,7 @@ export function BottomDock({ pathname }: { pathname: string }) {
   return createPortal(
     <nav
       aria-label="Primary"
-      className="pointer-events-none fixed inset-x-0 bottom-6 z-[100] flex justify-center px-4 pb-[env(safe-area-inset-bottom)]"
+      className="pointer-events-none fixed inset-x-0 bottom-4 z-[100] flex justify-center px-3 pb-[env(safe-area-inset-bottom)] sm:bottom-6 sm:px-4"
     >
       <TooltipProvider delayDuration={0} skipDelayDuration={0}>
         <Dock
@@ -118,7 +118,7 @@ export function BottomDock({ pathname }: { pathname: string }) {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={item.label}
-                      className="inline-flex items-center justify-center outline-none focus-visible:outline-none"
+                      className="inline-flex min-h-11 min-w-11 items-center justify-center outline-none focus-visible:outline-none"
                     >
                       <DockIcon className={iconClass}>{iconContent}</DockIcon>
                     </a>
@@ -129,7 +129,7 @@ export function BottomDock({ pathname }: { pathname: string }) {
                       aria-label={item.label}
                       aria-selected={active}
                       aria-current={active ? "page" : undefined}
-                      className="inline-flex items-center justify-center outline-none focus-visible:outline-none"
+                      className="inline-flex min-h-11 min-w-11 items-center justify-center outline-none focus-visible:outline-none"
                     >
                       <DockIcon className={iconClass}>{iconContent}</DockIcon>
                     </Link>
@@ -153,7 +153,7 @@ export function BottomDock({ pathname }: { pathname: string }) {
                 type="button"
                 onClick={toggleTheme}
                 aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-                className="inline-flex items-center justify-center border-0 bg-transparent p-0 outline-none focus-visible:outline-none"
+                className="inline-flex min-h-11 min-w-11 items-center justify-center border-0 bg-transparent p-0 outline-none focus-visible:outline-none"
               >
                 <DockIcon className={getDockIconClass(isDark)}>
                   {isDark ? (

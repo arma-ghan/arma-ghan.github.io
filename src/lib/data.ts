@@ -4,6 +4,7 @@ export const siteConfig = {
   city: "Delhi",
   timezone: "Asia/Kolkata",
   email: "armaghanhasan2005@gmail.com",
+  emailHref: "mailto:armaghanhasan2005@gmail.com",
   phone: "+91 96433 48550",
   phoneHref: "tel:+919643348550",
   resume: {
@@ -41,11 +42,20 @@ export interface Project {
   year: string;
   description: string;
   thumbnail: string;
+  thumbnailPosition?: string;
   images: string[];
   challenge: string;
   objective: string;
   results: string;
   additionalInsights?: { label: string; value: string }[];
+  prototype?: {
+    label: string;
+    url: string;
+  };
+  video?: {
+    src: string;
+    poster?: string;
+  };
   prev?: ProjectSlug;
   next?: ProjectSlug;
 }
@@ -57,17 +67,21 @@ export const projects: Project[] = [
     category: "App Design",
     role: "Interaction Designer",
     year: "2024",
+    prototype: {
+      label: "View prototype",
+      url: "https://www.figma.com/proto/b4d3ww6n7UUygmV6BFyFgj/Untitled?node-id=41-54&p=f&t=rh8w5Gb8bvlJatTl-1&scaling=scale-down&content-scaling=fixed&page-id=41%3A49&starting-point-node-id=41%3A54",
+    },
     description:
       "FURUGIYA is a platform for people to sell and thrift branded clothing, bags, shoes, and accessories — bringing the thrifting experience to the palm of your hands. Thrifting goes hand in hand with a sustainable lifestyle: with millions of tons of clothing discarded each year, fast fashion and overconsumption drive landfill waste, carbon emissions, and resource depletion. Thrifting promotes sustainability by diverting clothing from landfills for reuse through donating unwanted pieces and purchasing pre-owned fashion instead of buying new.",
     thumbnail: "/projects/furugiya/02-home-deal-of-the-day.jpg",
     images: [
       "/projects/furugiya/01-welcome-home.jpg",
-      "/projects/furugiya/02-home-deal-of-the-day.jpg",
-      "/projects/furugiya/05-home-browse.jpg",
-      "/projects/furugiya/03-product-grid.jpg",
       "/projects/furugiya/04-product-detail.jpg",
-      "/projects/furugiya/06-categories-messages.jpg",
+      "/projects/furugiya/05-home-browse.jpg",
+      "/projects/furugiya/02-home-deal-of-the-day.jpg",
+      "/projects/furugiya/03-product-grid.jpg",
       "/projects/furugiya/07-bidding-messages.jpg",
+      "/projects/furugiya/06-categories-messages.jpg",
     ],
     challenge:
       "Create a digital thrifting platform that makes buying and selling pre-owned luxury clothing more accessible, trustworthy, and convenient. The experience needed to address concerns around authenticity, quality, brand selection, and the overall difficulty of finding desirable second-hand fashion.",
@@ -95,21 +109,40 @@ export const projects: Project[] = [
     category: "UX/UI Design",
     role: "UX Designer",
     year: "2025",
+    prototype: {
+      label: "View prototype",
+      url: "https://www.figma.com/proto/0GSkAqYTV9gu2SgEFb5uyw/Untitled?node-id=1-3&starting-point-node-id=1%3A3&t=6ozW1YCzhUn3ZhWO-1",
+    },
     description:
-      "Reflect is an emotionally-aware expense tracking app designed to help people understand the feelings and behaviours behind their spending. Instead of focusing only on numbers, the app connects expenses with moods, emotional triggers, and spending patterns to encourage more mindful financial decisions.",
+      "Reflect is an emotionally-aware expense tracking app that helps people understand why they spend — not just how much. Traditional trackers focus on money, categories, and budgets, but ignore emotional spending, stress purchases, impulsive behaviour, and social pressure. Reflect connects expenses with moods, triggers, and post-purchase feelings to encourage more mindful financial decisions without guilt.",
     thumbnail:
       "https://framerusercontent.com/images/J2gg8U1BxqdNGCO4SHm2XP4HifE.png?width=803&height=601",
     images: [
-      "https://framerusercontent.com/images/J2gg8U1BxqdNGCO4SHm2XP4HifE.png?width=803&height=601",
-      "https://framerusercontent.com/images/AbTGD9JVmHYwU98s8873fFNac.png",
-      "https://framerusercontent.com/images/h3Oeb4O1bBayJfNtKMD17C8rgno.png?width=1917&height=1078",
+      "/projects/reflect/01-onboarding.png",
+      "/projects/reflect/05-money-personality.jpg",
+      "/projects/reflect/06-reflection-insights.jpg",
+      "/projects/reflect/03-emotion-tagging.png",
+      "/projects/reflect/02-hand-dashboard.png",
+      "/projects/reflect/04-journal.png",
     ],
     challenge:
-      "Traditional expense trackers focus on money, categories, and budgets, but overlook the emotional reasons behind spending. This makes it difficult for users to recognise impulsive behaviours, emotional triggers, and patterns that influence their financial decisions.",
+      "Traditional expense trackers only track money, categories, and budgets while ignoring the emotional reasons behind spending. This makes it difficult for users to recognise impulsive behaviour, emotional triggers, and patterns that influence their financial decisions.",
     objective:
-      "Design a financial experience that helps users become more aware of why they spend, rather than simply showing them how much they spend. The goal was to connect emotions with financial behaviour and make managing money feel more approachable, engaging, and less guilt-driven.",
+      "Design a financial experience that helps users understand why they spend, identify emotional triggers, and reflect on post-purchase feelings. The goal was to combine expense tracking with mood tracking, reflection journaling, spending insights, and a money personality — all in a simple, emotionally engaging mobile experience.",
     results:
-      "Designed Reflect as a dark-mode, Gen-Z-focused mobile experience with emotional tagging, mood tracking, reflection journaling, spending insights, and gamification. The resulting experience combines financial tracking with emotional analytics to help users recognise triggers, build awareness, and develop healthier spending habits.",
+      "Designed Reflect as a dark-mode, Gen Z–focused app with neon accents, rounded UI, and playful visual language. The experience includes onboarding, emotional tagging, reflection journaling, spending insights, money personality, and gamification — helping users build awareness and healthier habits through psychological insight rather than guilt.",
+    additionalInsights: [
+      {
+        label: "Research",
+        value:
+          "Users often realise emotional spending only after purchasing. Stress and boredom emerged as the biggest triggers, while users wanted awareness — not financial guilt. Current finance apps also felt too corporate and robotic for the audience Reflect was designed for.",
+      },
+      {
+        label: "Target Audience",
+        value:
+          "Students managing budgets, young professionals, impulsive spenders, people reducing financial stress, and families improving financial awareness.",
+      },
+    ],
     prev: "furugiya",
     next: "cridget",
   },
@@ -120,19 +153,33 @@ export const projects: Project[] = [
     role: "Product Designer",
     year: "2024",
     description:
-      "Cridget is a portable, sensory-based cross-stitch kit that transforms fidgeting into mindful breathing. It combines rhythmic hand movement with breathing techniques to create a simple, tactile way for people to regulate energy, improve focus, and find moments of calm without relying on digital devices.",
-    thumbnail:
-      "https://framerusercontent.com/images/K5R7yzpD72fKxhME3cEEHqKuI.jpg?width=1920&height=1080",
+      "Cridget is a portable, sensory-based cross-stitch kit that transforms fidgeting into mindful breathing — one cross at a time. Designed for individuals with ADHD, anxiety, and psychomotor agitation, it offers a low-barrier, non-digital way to self-regulate and find calm. Each kit turns restless energy into rhythmic hand movement, creating visible, tactile proof of calm through box breathing and counted stitching.",
+    thumbnail: "/projects/cridget/thumbnail.jpg",
     images: [
-      "https://framerusercontent.com/images/K5R7yzpD72fKxhME3cEEHqKuI.jpg?width=1920&height=1080",
-      "https://framerusercontent.com/images/h3Oeb4O1bBayJfNtKMD17C8rgno.png?width=1917&height=1078",
+      "/projects/cridget/01-hero.jpg",
+      "/projects/cridget/02-template-sketches.jpg",
+      "/projects/cridget/03-kit-components.jpg",
+      "/projects/cridget/04-blindbox-templates.jpg",
+      "/projects/cridget/05-couple-packaging.jpg",
     ],
     challenge:
-      "People often rely on phones, repetitive movements, or other fidgeting behaviours when feeling restless or overstimulated. Existing sensory tools can be noisy, childish, distracting, or impractical, creating a need for a calming activity that feels accessible, portable, discreet, and engaging.",
+      "People who fidget or feel overstimulated often lack healthy, accessible calming tools. Digital habits like doom scrolling worsen overstimulation, while existing fidget products offer only momentary distraction — not grounding. Many tools feel too childish, clinical, noisy, or impractical for classrooms, commutes, and everyday life.",
     objective:
-      "Design an accessible, portable activity that channels fidgeting and restlessness into a mindful, repeatable ritual. The goal was to combine tactile interaction with rhythmic breathing while creating an experience that feels modern, inclusive, and far removed from the typical “therapy tool” aesthetic.",
+      "Design an accessible, portable activity that channels fidgeting and restlessness into mindful breathing — helping individuals with ADHD and similar conditions regulate their energy, focus better, and create repeatable moments of calm in everyday life.",
     results:
-      "Developed Cridget, a pocket-sized cross-stitch experience built around rhythmic stitching and box breathing. The final concept includes a portable kit, guided breathing, interchangeable designs, and blind-box style motifs designed to encourage repeat engagement and collection.",
+      "Developed Cridget as a pocket-sized cross-stitch kit built around rhythmic stitching and box breathing. The solution includes gender-neutral template sketches, blind-box collectible motifs, couple designs, portable packaging, and a complete kit with fabric, floss, needle, scissors, and pouch — bridging heritage craft with sensory regulation.",
+    additionalInsights: [
+      {
+        label: "Research",
+        value:
+          "Research showed people fidget with whatever is available — pens, hands, phones, and small objects — and often use distraction or reflection to cope with overwhelm. Users wanted tactile, calming tools that feel grown-up, discreet, and community-aware rather than clinical or childish.",
+      },
+      {
+        label: "Prototyping",
+        value:
+          "Template sketches focused on gender-neutral, intuitive designs. Blind-box templates encourage repeat engagement and collection, including monotone motifs for a simpler experience. Prototyping also explored couple designs and portable packaging ideas before arriving at the final kit components.",
+      },
+    ],
     prev: "reflect",
     next: "mesut",
   },
@@ -141,21 +188,40 @@ export const projects: Project[] = [
     title: "Mesüt",
     category: "Character Design",
     role: "Character Designer",
-    year: "2026",
+    year: "2023",
     description:
-      "Mesüt is a character design project centred around a mysterious mage who travels through dying worlds, carrying forgotten knowledge and searching for the force consuming reality. His visual identity uses a hidden face, damaged cloak, triangular silhouette, and symbolic staff to communicate mystery, loneliness, and spiritual depth.",
-    thumbnail:
-      "https://framerusercontent.com/images/ox0CudDyfULFU74SXTEHcWfUM.jpg?width=2480&height=2181",
+      "Mesüt is a silent traveller guided by magic — a mysterious mage who wanders through dying macrocosms, carrying forgotten knowledge and searching for the force consuming reality itself. Once a Keeper of the Veil, he survived the collapse of his home realm and now moves alone between worlds. His design communicates mystery, loneliness, and spiritual depth through a triangular hood, damaged cloak, hidden face, and the Zenith Staff with its guiding bell.",
+    thumbnail: "/projects/mesut/01-final-character.jpg",
+    thumbnailPosition: "50% 12%",
     images: [
-      "https://framerusercontent.com/images/ox0CudDyfULFU74SXTEHcWfUM.jpg?width=2480&height=2181",
-      "https://framerusercontent.com/images/h3Oeb4O1bBayJfNtKMD17C8rgno.png?width=1917&height=1078",
+      "/projects/mesut/01-final-character.jpg",
+      "/projects/mesut/02-design-process.jpg",
+      "/projects/mesut/03-colour-palette.jpg",
+      "/projects/mesut/04-environment.jpg",
     ],
     challenge:
-      "Create a character whose design could communicate a rich story without relying on a visible face or excessive visual detail. The character needed to feel mysterious, ancient, and isolated while belonging naturally within a world of collapsing realities and forgotten magic.",
+      "Create a character whose design could communicate a rich backstory without relying on a visible face or excessive detail. Mesüt needed to feel mysterious, ancient, and isolated — an unpredictable, observant mage shaped by the collapse of interconnected worlds and the loss of the order he once served.",
     objective:
-      "Develop a visually distinctive mage with a strong silhouette and a clear visual language. The goal was to use shape, clothing, accessories, and symbolism to communicate Mesüt's personality, history, and role as a silent traveller between worlds.",
+      "Develop a visually distinctive mage with a strong silhouette and clear visual language. The goal was to use shape, clothing, accessories, and symbolism — triangular hood, flowing damaged cloak, wooden Zenith Staff, and bell — to communicate his personality, history, and role as a silent wanderer between macrocosms.",
     results:
-      "Created Mesüt, an unpredictable and observant wandering mage defined by his triangular hood, flowing damaged cloak, hidden face, wooden staff, and bell. The final design establishes a lonely, spiritual character whose visual details hint at his long journey and connection to ancient magic.",
+      "Delivered a complete character design for Mesüt, from rough ideation sketches through colour palette and final render. The final design establishes a lonely, spiritual figure whose torn fabric, hidden face, neutral palette, and staff details hint at long journeys, fading purity, and ancient magic. The bell on his staff is said to ring whenever a world nears collapse.",
+    additionalInsights: [
+      {
+        label: "Character Profile",
+        value:
+          "Mesüt is a mage / wizard of unknown age who travels through different macrocosms with no fixed scene. He wields the Zenith Staff and carries a personality defined as unpredictable, observant, and tempestuous — worshipped as a prophet in some realms and feared as a sign of ruin in others.",
+      },
+      {
+        label: "Design Philosophy",
+        value:
+          "Shape language centres on a triangular hood for mystery and caution, a long flowing cloak for wandering movement, and a thin silhouette for loneliness and fragility. Torn fabric shows long journeys; a hidden face creates anonymity; the wooden staff connects him to nature and ancient magic; the bell symbolises guidance and spiritual ritual. Neutral colours reflect a dead desert world, while the white cloak represents fading purity and forgotten history.",
+      },
+      {
+        label: "Backstory",
+        value:
+          "Mesüt belonged to the Keepers of the Veil — mages who protected the balance between connected macrocosms. When barriers between worlds crumbled and civilizations vanished, he survived by crossing into the void between realms. He now wanders dying worlds, carrying fragments of forbidden knowledge and searching for the source of the force consuming reality.",
+      },
+    ],
     prev: "cridget",
     next: "ergoflow-station",
   },
@@ -164,21 +230,40 @@ export const projects: Project[] = [
     title: "Ergoflow Station",
     category: "Product Design",
     role: "Product Designer / 3D Modelling",
-    year: "2026",
+    year: "2025",
     description:
-      "ErgoFlow Station is a designer-focused drafting workstation created to improve the way designers work. The project combines ergonomic adjustability, integrated storage, task lighting, cable management, and a spacious work surface to create a more comfortable and organized creative workspace.",
-    thumbnail:
-      "https://framerusercontent.com/images/U3pFoRtwQwLh532aQv2BYfO3CQ.jpeg?width=1600&height=900",
+      "ErgoFlow Station is a designer-focused drafting workstation built for the way creatives actually work. Despite being essential tools for designers, architects, and artists, most drafting tables fall short on stability, adjustability, storage, and ergonomics — 83.9% of surveyed designers wanted additional features in their workspace. ErgoFlow responds with spacious work surfaces, premium materials, customizable height, integrated storage, task lighting, and cable management in one organized creative station.",
+    thumbnail: "/projects/ergoflow-station/01-hero-render.jpg",
     images: [
-      "https://framerusercontent.com/images/U3pFoRtwQwLh532aQv2BYfO3CQ.jpeg?width=1600&height=900",
-      "https://framerusercontent.com/images/h3Oeb4O1bBayJfNtKMD17C8rgno.png?width=1917&height=1078",
+      "/projects/ergoflow-station/01-hero-render.jpg",
+      "/projects/ergoflow-station/02-solution-slide.jpg",
     ],
+    video: {
+      src: "/projects/ergoflow-station/03-demo.mp4",
+    },
     challenge:
-      "Existing drafting tables often fall short in stability, adjustability, storage, ergonomics, and workspace organization. Research showed that users particularly wanted better angle adjustment, additional features, and improved storage, while long working sessions could also lead to physical strain.",
+      "Current drafting tables often lack the stability, adjustability, storage, and ergonomic support that long creative sessions demand. Survey research showed only 22.6% of participants were satisfied with table stability and storage, 72% needed angle adjustment, and 83.9% wanted additional features — yet most tables still weren't built for designer workflows.",
     objective:
-      "Design a workstation specifically around the way designers actually work—reducing physical strain, organizing creative tools, and adapting to different working positions. The goal was to create a functional, ergonomic, and versatile drafting table that could improve both workflow and productivity.",
+      "How might we design a workspace for designers that reduces physical strain, organizes their tools, and adapts to the way they actually work? The goal was to create a next-generation drafting table that improves stability, adjustability, storage, durability, ergonomics, and features — enhancing workflow, productivity, and creative flow.",
     results:
-      "Developed ErgoFlow Station, a feature-rich workstation with adjustable height and tilt, integrated storage drawers, repositionable supply trays, task lighting, cable management, and adjustable leveling feet. The concept was positioned as a premium-but-accessible, designer-focused workspace supported by user research and competitive analysis.",
+      "Developed ErgoFlow Station as the ultimate design workstation — a meticulously designed table with adjustable height, 0°–45° tilt drafting surface, integrated storage drawers, repositionable supply trays, task lighting, cable management, and adjustable leveling feet. The concept was validated through surveys, user interviews, empathy mapping, and competitive analysis, positioned as a premium-but-accessible designer-focused product at ₹18,000–24,000.",
+    additionalInsights: [
+      {
+        label: "Research",
+        value:
+          "A 30-person survey and 5 user interviews revealed that users care more about a feature-rich workspace than a basic table setup. Only 41.9% had height adjustment, 54.8% were satisfied with surface area, and many reported neck, back, and shoulder strain from disorganized, non-ergonomic setups. Users wanted tilt surfaces, task lighting, integrated storage, and stability they could trust during long sessions.",
+      },
+      {
+        label: "Key Features",
+        value:
+          "Adjustable height reduces back and neck strain; tilt/angle adjustment supports long drafting sessions; integrated storage drawers address the 61.3% dissatisfied with current options; repositionable supply trays keep creative flow uninterrupted; task lighting improves eye comfort and color accuracy; cable management reduces tangled cords; adjustable leveling feet improve stability on uneven surfaces.",
+      },
+      {
+        label: "Positioning",
+        value:
+          "ErgoFlow targets freelance designers, design students, and WFH professionals with premium-but-accessible positioning — not luxury, not budget. Compared to generic drafting desks, it offers designer workflow storage, integrated cable management, pen trays, modular accessories, and research-driven ergonomic integration in the ₹21,999–24,999 range.",
+      },
+    ],
     prev: "mesut",
   },
 ];
@@ -204,7 +289,7 @@ export const homeNavItems = [
   },
   {
     label: "Contact",
-    href: "/contact",
+    href: siteConfig.emailHref,
     preview:
       "https://framerusercontent.com/images/J2gg8U1BxqdNGCO4SHm2XP4HifE.png?width=803&height=601",
   },
@@ -237,6 +322,7 @@ export const stackTools = [
 ] as const;
 
 export const aboutContent = {
+  fullName: "Syed Armaghan Hasan",
   bio: [
     "I'm a designer and student at DTU, drawn to the space where thoughtful ideas meet clear, purposeful experiences. I care about how things look, feel, and work, from the overall structure down to the small details that often go unnoticed.",
     "I believe good design should feel effortless, intentional, and human, while still having a personality of its own.",

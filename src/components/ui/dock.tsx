@@ -28,7 +28,7 @@ const DEFAULT_MAGNIFICATION = 60;
 const DEFAULT_DISTANCE = 140;
 
 const dockVariants = cva(
-  "mx-auto flex h-[58px] w-max items-center justify-center gap-2 rounded-2xl p-2",
+  "mx-auto flex h-[54px] w-max max-w-full items-center justify-center gap-1.5 rounded-2xl p-1.5 sm:h-[58px] sm:gap-2 sm:p-2",
 );
 
 interface DockContextValue {

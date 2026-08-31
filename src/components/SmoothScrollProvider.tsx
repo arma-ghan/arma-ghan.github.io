@@ -1,4 +1,5 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
+import { useLocation } from "react-router-dom";
 import Lenis from "lenis";
 
 export function SmoothScrollProvider({
@@ -6,12 +7,18 @@ export function SmoothScrollProvider({
 }: {
   children: React.ReactNode;
 }) {
+  const { pathname } = useLocation();
+  const lenisRef = useRef<Lenis | null>(null);
+
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
+    const prefersCoarsePointer = window.matchMedia(
+      "(hover: none) and (pointer: coarse)",
+    ).matches;
 
-    if (prefersReducedMotion) {
+    if (prefersReducedMotion || prefersCoarsePointer) {
       return;
     }
 
@@ -21,6 +28,7 @@ export function SmoothScrollProvider({
       touchMultiplier: 1.2,
     });
 
+    lenisRef.current = lenis;
     document.documentElement.classList.add("lenis");
 
     let frame = 0;
@@ -34,9 +42,18 @@ export function SmoothScrollProvider({
     return () => {
       cancelAnimationFrame(frame);
       lenis.destroy();
+      lenisRef.current = null;
       document.documentElement.classList.remove("lenis");
     };
   }, []);
+
+  useEffect(() => {
+    if (lenisRef.current) {
+      lenisRef.current.scrollTo(0, { immediate: true });
+    } else {
+      window.scrollTo(0, 0);
+    }
+  }, [pathname]);
 
   return children;
 }

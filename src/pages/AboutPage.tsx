@@ -21,7 +21,7 @@ function ContactItem({
         href={href}
         target={href.startsWith("http") ? "_blank" : undefined}
         rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
-        className="group mt-1 inline-flex max-w-full items-start gap-1.5 text-base text-foreground transition-colors hover:text-foreground/80"
+        className="group mt-1 inline-flex max-w-full items-start gap-1.5 text-sm text-foreground transition-colors hover:text-foreground/80 sm:text-base"
       >
         <span className="break-all">{value}</span>
         <ArrowUpRight
@@ -50,6 +50,7 @@ export function AboutPage() {
 
           <Reveal delay={0.05} className="about-copy">
             <div className="about-bio">
+              <p className="about-name">{aboutContent.fullName}</p>
               {aboutContent.bio.map((paragraph) => (
                 <p key={paragraph} className="about-text">
                   {paragraph}
@@ -62,7 +63,7 @@ export function AboutPage() {
                 <ContactItem
                   label="Email"
                   value={siteConfig.email}
-                  href={`mailto:${siteConfig.email}`}
+                  href={siteConfig.emailHref}
                 />
                 <ContactItem
                   label="Phone"

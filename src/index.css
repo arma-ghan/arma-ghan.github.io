@@ -37,9 +37,9 @@
     --radius: 0.75rem;
     --page-px: 1rem;
     --page-py: 1rem;
-    --page-title-size: 2.25rem;
-    --project-detail-title-size: 2rem;
-    --nav-bottom: 5.5rem;
+    --page-title-size: clamp(1.875rem, 8vw, 2.25rem);
+    --project-detail-title-size: clamp(1.625rem, 6vw, 2rem);
+    --nav-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
     --header-h: 3.5rem;
   }
 
@@ -75,6 +75,8 @@
     scroll-behavior: smooth;
     font-family: var(--font-sans);
     font-size: 100%;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
   }
 
   body {
@@ -83,6 +85,7 @@
     width: 100%;
     min-width: 0;
     font-family: inherit;
+    overflow-x: clip;
   }
 
   #root {
@@ -104,7 +107,7 @@
   }
 
   .page-header {
-    padding-top: var(--page-py);
+    padding-top: calc(var(--page-py) + env(safe-area-inset-top, 0px));
     padding-bottom: calc(var(--page-py) * 0.75);
     overflow: visible;
   }
@@ -118,24 +121,34 @@
     line-height: 1.05;
     letter-spacing: -0.02em;
     overflow: visible;
+    text-wrap: balance;
+    max-width: 100%;
   }
 
   .project-detail-title {
     font-size: var(--project-detail-title-size);
     line-height: 1.05;
     letter-spacing: -0.02em;
+    text-wrap: balance;
+    max-width: 100%;
   }
 
   .page-content {
     padding-top: calc(var(--page-py) * 0.5);
-    padding-bottom: var(--page-py);
+    padding-bottom: calc(var(--page-py) + var(--nav-bottom));
+  }
+
+  @media (min-width: 24rem) {
+    :root {
+      --page-px: 1.25rem;
+    }
   }
 
   @media (min-width: 40rem) {
     :root {
       --page-px: 2rem;
-      --page-title-size: 3rem;
-      --project-detail-title-size: 2.25rem;
+      --page-title-size: clamp(2.25rem, 7vw, 3rem);
+      --project-detail-title-size: clamp(1.875rem, 4vw, 2.25rem);
     }
   }
 
@@ -143,26 +156,27 @@
     :root {
       --page-px: 4rem;
       --page-py: 4rem;
-      --page-title-size: clamp(3rem, 12vw, 10rem);
-      --project-detail-title-size: 3rem;
+      --page-title-size: clamp(3rem, 8vw, 10rem);
+      --project-detail-title-size: clamp(2.25rem, 3vw, 3rem);
       --header-h: 4rem;
     }
   }
 
   @media (orientation: landscape) and (max-height: 32rem) {
     :root {
-      --page-px: 2rem;
-      --page-py: 1rem;
-      --page-title-size: 2.75rem;
-      --project-detail-title-size: 1.75rem;
+      --page-px: 1.5rem;
+      --page-py: 0.75rem;
+      --page-title-size: clamp(1.75rem, 7vw, 2.75rem);
+      --project-detail-title-size: clamp(1.5rem, 5vw, 1.75rem);
+      --nav-bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px));
     }
   }
 
   @media (orientation: landscape) and (min-width: 64rem) and (max-height: 48rem) {
     :root {
       --page-px: 2.5rem;
-      --page-title-size: 4rem;
-      --project-detail-title-size: 2rem;
+      --page-title-size: clamp(2.5rem, 6vw, 4rem);
+      --project-detail-title-size: clamp(1.75rem, 3vw, 2rem);
     }
   }
 
@@ -178,11 +192,12 @@
 
   .about-text {
     font-family: var(--font-sans);
-    font-size: 1.5rem;
-    line-height: 2rem;
+    font-size: clamp(1.125rem, 3.8vw, 1.5rem);
+    line-height: 1.55;
     font-weight: 600;
     letter-spacing: -0.01em;
     color: hsl(var(--foreground));
+    text-wrap: pretty;
   }
 
   .about-text + .about-text {
@@ -212,7 +227,6 @@
     .about-page.page-content {
       min-height: calc(100dvh - var(--nav-bottom));
       padding-top: var(--page-py);
-      padding-bottom: calc(var(--page-py) + var(--nav-bottom));
     }
 
     .about-layout {
@@ -366,6 +380,7 @@
     display: grid;
     grid-template-columns: 1fr;
     min-height: 100dvh;
+    padding-bottom: var(--nav-bottom);
   }
 
   @media (min-width: 1024px) {
@@ -373,16 +388,25 @@
       grid-template-columns: minmax(0, 34%) minmax(0, 66%);
       height: 100dvh;
       min-height: 0;
+      padding-bottom: 0;
     }
   }
 
   .project-detail-sidebar {
     background: hsl(var(--background));
     color: hsl(var(--foreground));
+    min-height: 0;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .project-detail-sidebar::-webkit-scrollbar {
+    display: none;
   }
 
   .project-detail-sidebar-inner {
-    padding: 1.5rem var(--page-px) 2rem;
+    padding: 1.25rem var(--page-px) 1.5rem;
   }
 
   @media (min-width: 640px) {
@@ -402,11 +426,23 @@
 
     .project-detail-sidebar-inner {
       padding: var(--page-py) var(--page-px);
+      padding-bottom: calc(var(--page-py) + 1.5rem);
     }
   }
 
   .project-detail-back {
     margin-bottom: 0.5rem;
+  }
+
+  .project-detail-meta-group {
+    margin-top: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .project-detail-meta-group .project-detail-meta {
+    margin-top: 0;
   }
 
   .project-detail-meta {
@@ -417,10 +453,67 @@
     margin-top: 1.5rem;
   }
 
+  .project-detail-insights {
+    margin-top: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    padding-bottom: 0.5rem;
+  }
+
+  .project-detail-insight {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.625rem;
+    align-items: start;
+  }
+
+  .project-detail-insight-label {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: hsl(var(--foreground));
+  }
+
+  .project-detail-insight-value {
+    font-size: 0.9375rem;
+    line-height: 1.7;
+    color: hsl(var(--muted-foreground));
+  }
+
+  @media (min-width: 480px) {
+    .project-detail-insight {
+      grid-template-columns: minmax(5.75rem, 7.5rem) minmax(0, 1fr);
+      gap: 1.25rem 1.75rem;
+    }
+
+    .project-detail-insight-value {
+      font-size: 1rem;
+      line-height: 1.75;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .project-detail-insights {
+      gap: 2.25rem;
+    }
+
+    .project-detail-insight {
+      gap: 1.5rem 2rem;
+    }
+  }
+
   .project-detail-gallery {
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
     background: hsl(var(--background));
+    min-height: 0;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .project-detail-gallery::-webkit-scrollbar {
+    display: none;
   }
 
   @media (min-width: 1024px) {

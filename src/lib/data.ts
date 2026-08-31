@@ -45,6 +45,7 @@ export interface Project {
   challenge: string;
   objective: string;
   results: string;
+  additionalInsights?: { label: string; value: string }[];
   prev?: ProjectSlug;
   next?: ProjectSlug;
 }
@@ -57,20 +58,35 @@ export const projects: Project[] = [
     role: "Interaction Designer",
     year: "2024",
     description:
-      "Thrifting goes hand in hand with a sustainable lifestyle. With Americans throwing away over 13 million tons of clothing each year, fast fashion and overconsumption lead to excess waste in landfills, carbon emissions from textile manufacturing and depletion of resources. Thrifting promotes sustainability by diverting clothing from landfills for reuse. You can participate in thrifting by donating unwanted clothing and purchasing used clothing instead of buying new.",
-    thumbnail:
-      "https://framerusercontent.com/images/fycitaOJaK1vNaXFKPqV0nLwqg.jpg?width=1920&height=1080",
+      "FURUGIYA is a platform for people to sell and thrift branded clothing, bags, shoes, and accessories — bringing the thrifting experience to the palm of your hands. Thrifting goes hand in hand with a sustainable lifestyle: with millions of tons of clothing discarded each year, fast fashion and overconsumption drive landfill waste, carbon emissions, and resource depletion. Thrifting promotes sustainability by diverting clothing from landfills for reuse through donating unwanted pieces and purchasing pre-owned fashion instead of buying new.",
+    thumbnail: "/projects/furugiya/02-home-deal-of-the-day.jpg",
     images: [
-      "https://framerusercontent.com/images/fycitaOJaK1vNaXFKPqV0nLwqg.jpg?width=1920&height=1080",
-      "https://framerusercontent.com/images/h3Oeb4O1bBayJfNtKMD17C8rgno.png?width=1917&height=1078",
-      "https://framerusercontent.com/images/0PssZym6wCX0pIazG73YnWFI.jpg?width=1920&height=1080",
+      "/projects/furugiya/01-welcome-home.jpg",
+      "/projects/furugiya/02-home-deal-of-the-day.jpg",
+      "/projects/furugiya/05-home-browse.jpg",
+      "/projects/furugiya/03-product-grid.jpg",
+      "/projects/furugiya/04-product-detail.jpg",
+      "/projects/furugiya/06-categories-messages.jpg",
+      "/projects/furugiya/07-bidding-messages.jpg",
     ],
     challenge:
       "Create a digital thrifting platform that makes buying and selling pre-owned luxury clothing more accessible, trustworthy, and convenient. The experience needed to address concerns around authenticity, quality, brand selection, and the overall difficulty of finding desirable second-hand fashion.",
     objective:
-      "Design a platform that brings the thrifting experience directly to users, while promoting sustainable fashion and giving consumers access to authenticated luxury menswear and womenswear. The goal was to make discovering, purchasing, and engaging with pre-owned fashion feel simple and appealing.",
+      "Design a platform that brings the thrifting experience directly to users while promoting sustainable fashion and giving consumers access to authenticated luxury menswear and womenswear. Product lines span menswear, womenswear, bags, shoes, and accessories — with bidding, discovery, and seller messaging built into a cohesive mobile experience.",
     results:
-      "Developed the concept and visual direction for FURUGIYA, including its branding, colour palette, typography, product categories, and overall digital experience. User research and survey insights were used to shape the proposed solution around the needs and expectations of its target consumers.",
+      "Developed the concept and visual direction for FURUGIYA, including its branding, colour palette, typography, product categories, and overall digital experience. User research and survey insights from the target consumer base were used to shape the proposed solution around how people thrift today and how they would like that experience to feel.",
+    additionalInsights: [
+      {
+        label: "Product Lines",
+        value:
+          "Menswear offers authentic branded luxury pieces for an exclusive consumer base. Womenswear features only luxury brands — fully authenticated, in the best condition, and drawn from a curated set of labels across clothing, bags, shoes, and accessories.",
+      },
+      {
+        label: "Research",
+        value:
+          "Future consumers helped surface crucial insights into how their thrifting experience has been — and how they would like it to be. Survey data informed the product proposition, from browsing and bidding flows to categories, filters, and post-purchase messaging.",
+      },
+    ],
     next: "reflect",
   },
   {

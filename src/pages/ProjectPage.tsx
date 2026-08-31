@@ -12,6 +12,15 @@ function MetaField({ label, value }: { label: string; value: string }) {
   );
 }
 
+function InsightField({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="project-detail-insight">
+      <p className="project-detail-insight-label">{label}</p>
+      <p className="project-detail-insight-value">{value}</p>
+    </div>
+  );
+}
+
 export function ProjectPage() {
   const { slug } = useParams();
   const project = slug ? getProjectBySlug(slug) : undefined;
@@ -34,7 +43,7 @@ export function ProjectPage() {
   return (
     <PageEnter>
       <main className="project-detail">
-        <aside className="project-detail-sidebar">
+        <aside className="project-detail-sidebar" data-lenis-prevent>
           <div className="project-detail-sidebar-inner">
             <Link
               to="/"
@@ -50,12 +59,27 @@ export function ProjectPage() {
 
             <p className="mt-2 text-sm text-muted-foreground">{project.category}</p>
 
-            <p className="mt-6 text-base leading-8 text-foreground sm:text-[1.05rem] sm:leading-[1.85]">
+            <p className="mt-6 text-[0.9375rem] leading-7 text-foreground sm:text-base sm:leading-8 md:text-[1.05rem] md:leading-[1.85]">
               {project.description}
             </p>
 
-            <MetaField label="Role" value={project.role} />
-            <MetaField label="Year" value={project.year} />
+            <div className="project-detail-meta-group">
+              <MetaField label="Role" value={project.role} />
+              <MetaField label="Year" value={project.year} />
+            </div>
+
+            <div className="project-detail-insights">
+              <InsightField label="Challenge" value={project.challenge} />
+              <InsightField label="Objective" value={project.objective} />
+              <InsightField label="Results" value={project.results} />
+              {project.additionalInsights?.map((insight) => (
+                <InsightField
+                  key={insight.label}
+                  label={insight.label}
+                  value={insight.value}
+                />
+              ))}
+            </div>
           </div>
         </aside>
 
@@ -67,6 +91,7 @@ export function ProjectPage() {
               alt={`${project.title} ${index + 1}`}
               className="block w-full"
               loading={index === 0 ? "eager" : "lazy"}
+              decoding="async"
             />
           ))}
         </div>

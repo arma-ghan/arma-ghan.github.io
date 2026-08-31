@@ -9,7 +9,8 @@ interface BentoGridProps extends ComponentPropsWithoutRef<"div"> {
   className?: string;
 }
 
-interface BentoCardProps extends ComponentPropsWithoutRef<typeof Link> {
+interface BentoCardProps
+  extends Omit<ComponentPropsWithoutRef<typeof Link>, "to" | "href"> {
   name: string;
   className?: string;
   background: ReactNode;
@@ -42,6 +43,7 @@ const BentoCard = ({
   ...props
 }: BentoCardProps) => (
   <Link
+    {...props}
     to={href}
     className={cn(
       "group relative flex h-full flex-col justify-between overflow-hidden rounded-xl",
@@ -50,7 +52,6 @@ const BentoCard = ({
       "cursor-pointer transition-shadow hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
       className,
     )}
-    {...props}
   >
     <div className="absolute inset-0 overflow-hidden">{background}</div>
 

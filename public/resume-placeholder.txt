@@ -1,3 +1,0 @@
-Place your resume PDF here as `resume.pdf`.
-
-The resume page will automatically detect this file and use it for preview and download.

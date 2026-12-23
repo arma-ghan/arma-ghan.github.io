@@ -1,93 +1,48 @@
-import { ArrowUpRight } from "lucide-react";
-
-import { aboutContent, siteConfig } from "@/lib/data";
-import { AboutPhoto } from "@/components/AboutPhoto";
-import { PageEnter } from "@/components/motion/PageEnter";
-import { Reveal } from "@/components/motion/Reveal";
-
-function ContactItem({
-  label,
-  value,
-  href,
-}: {
-  label: string;
-  value: string;
-  href: string;
-}) {
-  return (
-    <div className="about-contact-item">
-      <p className="text-sm text-muted-foreground">{label}</p>
-      <a
-        href={href}
-        target={href.startsWith("http") ? "_blank" : undefined}
-        rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
-        className="group mt-1 inline-flex max-w-full items-start gap-1.5 text-sm text-foreground transition-colors hover:text-foreground/80 sm:text-base"
-      >
-        <span className="break-all">{value}</span>
-        <ArrowUpRight
-          aria-hidden
-          className="mt-0.5 size-[1.1em] shrink-0 opacity-0 transition-all duration-200 ease-out -translate-x-0.5 translate-y-0.5 group-hover:opacity-100 group-hover:translate-x-0 group-hover:translate-y-0 group-focus-visible:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:translate-y-0"
-        />
-      </a>
-    </div>
-  );
-}
+import { PageLink } from "@/components/PageLink";
+import { Portrait } from "@/components/Portrait";
+import { about } from "@/lib/data";
 
 export function AboutPage() {
   return (
-    <PageEnter>
-      <main className="page-main page-content about-page">
-        <section id="about" className="about-layout scroll-mt-24">
-          <Reveal className="about-grid-title">
-            <h1 className="page-title font-display font-semibold tracking-tight">
-              About
-            </h1>
-          </Reveal>
+    <main id="main" tabIndex={-1} className="about" data-field>
+      <section className="about-top">
+        <div className="about-words">
+          <h1 className="rise">Hi, I’m Armaghan</h1>
+          <div className="prose">
+            {about.bio.map((p) => (
+              <p key={p} className="rise">
+                {p}
+              </p>
+            ))}
+          </div>
+        </div>
+        <Portrait eager />
+      </section>
 
-          <Reveal className="about-photo">
-            <AboutPhoto />
-          </Reveal>
+      <section className="history">
+        <h2 className="rise">So far</h2>
+        <ul>
+          {about.history.map((h) => (
+            <li key={h.what} className="rise">
+              <h3>{h.what}</h3>
+              <p className="history-where">
+                {h.where}
+                <br />
+                {h.when}
+              </p>
+              <p>{h.note}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
 
-          <Reveal delay={0.05} className="about-copy">
-            <div className="about-bio">
-              <p className="about-name">{aboutContent.fullName}</p>
-              {aboutContent.bio.map((paragraph) => (
-                <p key={paragraph} className="about-text">
-                  {paragraph}
-                </p>
-              ))}
-            </div>
-
-            <div className="about-contact-grid">
-              <div className="about-contact-left">
-                <ContactItem
-                  label="Email"
-                  value={siteConfig.email}
-                  href={siteConfig.emailHref}
-                />
-                <ContactItem
-                  label="Phone"
-                  value={siteConfig.phone}
-                  href={siteConfig.phoneHref}
-                />
-              </div>
-
-              <div className="about-contact-right">
-                <ContactItem
-                  label="Instagram"
-                  value={siteConfig.social.instagram.label}
-                  href={siteConfig.social.instagram.href}
-                />
-                <ContactItem
-                  label="LinkedIn"
-                  value={siteConfig.social.linkedin.label}
-                  href={siteConfig.social.linkedin.href}
-                />
-              </div>
-            </div>
-          </Reveal>
-        </section>
-      </main>
-    </PageEnter>
+      <section className="tools">
+        <h2 className="rise">What I work with</h2>
+        <p className="tools-list rise">{about.tools.join(", ")}</p>
+        <PageLink to="/resume/" className="button rise">
+          Read my résumé
+        </PageLink>
+      </section>
+    </main>
   );
 }

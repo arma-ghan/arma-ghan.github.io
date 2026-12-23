@@ -1,45 +1,51 @@
-import { useEffect } from "react";
-import { Navigate, Route, Routes, useParams } from "react-router-dom";
-import { CursorLogoProvider } from "@/components/CursorLogo";
-import { BottomNav, SiteHeader } from "@/components/SiteChrome";
-import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
+import { useEffect, useLayoutEffect } from "react";
+import { Navigate, Route, Routes, useLocation, useParams } from "react-router-dom";
+import { Footer } from "@/components/Footer";
+import { Header } from "@/components/Header";
+import { useReveals } from "@/components/Reveal";
+import { arrived } from "@/lib/arrival";
+import { pageMeta } from "@/lib/data";
 import { AboutPage } from "@/pages/AboutPage";
+import { GraphicPage } from "@/pages/GraphicPage";
+import { HomePage } from "@/pages/HomePage";
 import { NotFoundPage } from "@/pages/NotFoundPage";
 import { ProjectPage } from "@/pages/ProjectPage";
-import { ProjectsPage } from "@/pages/ProjectsPage";
-import { siteConfig } from "@/lib/data";
+import { ResumePage } from "@/pages/ResumePage";
+
+// There is no layout to measure while prerendering.
+const useIsoLayout = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 export default function App() {
+  const { pathname } = useLocation();
+  useIsoLayout(arrived, [pathname]);
+  useReveals();
+  useEffect(() => {
+    document.title = pageMeta(pathname).title;
+  }, [pathname]);
+
   return (
-    <SmoothScrollProvider>
-      <CursorLogoProvider>
-        <div className="page-shell">
-        <SiteHeader />
-        <Routes>
-          <Route path="/" element={<ProjectsPage />} />
-          <Route path="/about" element={<AboutPage />} />
-          <Route path="/projects/:slug" element={<ProjectPage />} />
-          <Route path="/portfolio" element={<Navigate to="/" replace />} />
-          <Route path="/portfolio/:slug" element={<PortfolioRedirect />} />
-          <Route path="/contact" element={<ContactEmailLink />} />
-          <Route path="*" element={<NotFoundPage />} />
-        </Routes>
-      </div>
-      <BottomNav />
-      </CursorLogoProvider>
-    </SmoothScrollProvider>
+    <>
+      <a className="skip" href="#main">
+        Skip to content
+      </a>
+      <Header />
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/about" element={<AboutPage />} />
+        <Route path="/resume" element={<ResumePage />} />
+        <Route path="/projects/graphic-design" element={<GraphicPage />} />
+        <Route path="/projects/:slug" element={<ProjectPage />} />
+        {/* Addresses from earlier versions of the site */}
+        <Route path="/portfolio" element={<Navigate to="/" replace />} />
+        <Route path="/portfolio/:slug" element={<OldProject />} />
+        <Route path="/contact" element={<Navigate to="/about/" replace />} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Routes>
+      <Footer />
+    </>
   );
 }
 
-function PortfolioRedirect() {
-  const { slug } = useParams();
-  return <Navigate to={`/projects/${slug ?? ""}`} replace />;
-}
-
-function ContactEmailLink() {
-  useEffect(() => {
-    window.location.href = siteConfig.emailHref;
-  }, []);
-
-  return <Navigate to="/about" replace />;
+function OldProject() {
+  return <Navigate to={`/projects/${useParams().slug}/`} replace />;
 }

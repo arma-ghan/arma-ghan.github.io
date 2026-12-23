@@ -4,7 +4,7 @@ import { useParams } from "react-router-dom";
 import { LoopVideo } from "@/components/LoopVideo";
 import { PageLink } from "@/components/PageLink";
 import { live } from "@/components/live";
-import { getNextProject, getProject, graphic, type Picture, type Project } from "@/lib/data";
+import { getNextProject, getProject, graphic, type Picture, type Project, type StorySection } from "@/lib/data";
 import { NotFoundPage } from "@/pages/NotFoundPage";
 
 const colours = (p: Project) =>
@@ -25,13 +25,55 @@ function Figure({ picture }: { picture: Picture }) {
   );
 }
 
+/** Scores out of five, counted in crosses. */
+function Scores({ by, rows }: NonNullable<StorySection["scores"]>) {
+  return (
+    <table className="scores rise">
+      <thead>
+        <tr>
+          <td />
+          {by.map((b) => (
+            <th key={b} scope="col">
+              {b}
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr key={r.idea} className={r.chosen ? "chosen" : undefined}>
+            <th scope="row">{r.idea}</th>
+            {r.marks.map((m, i) => (
+              <td key={by[i]}>
+                <span className="scores-by" aria-hidden>
+                  {by[i]}
+                </span>
+                <span className="sr-only">{m} out of 5</span>
+                <svg viewBox="0 0 100 16" aria-hidden>
+                  {[0, 1, 2, 3, 4].map((n) => (
+                    <path
+                      key={n}
+                      className={n < m ? "got" : undefined}
+                      d={`M${n * 21 + 2} 2l12 12m0-12l-12 12`}
+                    />
+                  ))}
+                </svg>
+              </td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
 export function ProjectPage() {
   const project = getProject(useParams().slug);
   if (!project) return <NotFoundPage />;
 
   const following = getNextProject(project.slug);
   const next = following
-    ? { ...following, to: `/projects/${following.slug}/`, picture: following.hero }
+    ? { ...following, to: `/projects/${following.slug}/`, picture: following.mark }
     : { ...graphic.overthinking, title: graphic.title, to: graphic.to };
   const Live = live[project.slug];
 
@@ -105,6 +147,7 @@ export function ProjectPage() {
                   ))}
                 </ul>
               )}
+              {s.scores && <Scores {...s.scores} />}
               {s.video && (
                 <figure className="story-video">
                   <LoopVideo src={s.video.src} poster={s.video.poster} label={s.video.label} control />

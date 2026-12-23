@@ -24,7 +24,6 @@ export function ResumePage() {
       </header>
       <Part title="Experience" entries={resume.experience} />
       <Part title="Education" entries={resume.education} />
-      <Part title="Leadership" entries={resume.leadership} />
       <section className="resume-part">
         <h2 className="rise">Skills and interests</h2>
         <dl className="resume-skills">

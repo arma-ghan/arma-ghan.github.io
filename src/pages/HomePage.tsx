@@ -24,10 +24,10 @@ export function HomePage() {
       >
         <img
           className="landing-still"
-          src={furugiya.hero.src}
+          src={furugiya.mark.src}
           alt=""
-          width={1024}
-          height={576}
+          width={furugiya.mark.w}
+          height={furugiya.mark.h}
         />
         <h3 className="landing-title rise">{furugiya.title}</h3>
         <Line project={furugiya} />
@@ -45,10 +45,10 @@ export function HomePage() {
             <div className="panel-picture">
               <img
                 data-travels
-                src={p.hero.src}
-                alt={p.hero.alt}
-                width={p.hero.w}
-                height={p.hero.h}
+                src={p.mark.src}
+                alt=""
+                width={p.mark.w}
+                height={p.mark.h}
                 loading="lazy"
               />
             </div>

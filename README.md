@@ -33,7 +33,7 @@ Change `resume` in `src/lib/data.ts`, and replace `public/resume.pdf` so the dow
 
 ## Adding a project
 
-1. Put its pictures in `public/projects/<slug>/`, a small crop in `public/lens/<slug>.webp` and a 1200 × 630 share image in `public/og/<slug>.jpg`.
+1. Put its pictures in `public/projects/<slug>/`, its simple mark (the thumbnail) in `public/marks/`, that mark on the field colour in `public/lens/<slug>.webp` and a 1200 × 630 share image in `public/og/<slug>.jpg`.
 2. Add the slug and an entry in `src/lib/data.ts`.
 3. Add its hands-on piece to `src/components/live/index.ts`.
 4. Style its home panel in `src/index.css` with `.panel--<slug>`.

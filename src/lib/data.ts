@@ -38,6 +38,8 @@ export interface StorySection {
   text: string[];
   /** What was wrong, and what the design does about it. */
   pairs?: { from: string; to: string }[];
+  /** Ideas scored out of five. */
+  scores?: { by: string[]; rows: { idea: string; marks: number[]; chosen?: boolean }[] };
   pictures?: Picture[];
   video?: { src: string; poster: string; label: string; caption: string };
 }
@@ -57,6 +59,8 @@ export interface Project {
   field: string;
   ink: string;
   accent: string;
+  /** Its thumbnail: one simple mark on the field. */
+  mark: { src: string; w: number; h: number };
   hero: Picture;
   /** Small crop shown inside the glasses on the home page. */
   lens: string;
@@ -89,6 +93,7 @@ export const projects: Project[] = [
     field: "#f6e27a",
     ink: "#1b1712",
     accent: "#ee5f7f",
+    mark: { src: "/marks/furugiya.svg", w: 1004, h: 696 },
     hero: pic(
       "furugiya/01-welcome-home.webp",
       "Two phones floating over a yellow and pink sky, showing Furugiya’s welcome screen and home feed",
@@ -184,6 +189,7 @@ export const projects: Project[] = [
     field: "#0a0a0b",
     ink: "#f3f3f0",
     accent: "#d6f43c",
+    mark: { src: "/marks/reflect.svg", w: 920, h: 860 },
     hero: pic(
       "reflect/03-emotion-tagging.webp",
       "Reflect on a phone in a dark landscape, asking what best describes why you spent",
@@ -271,24 +277,28 @@ export const projects: Project[] = [
     slug: "cridget",
     title: "Cridget",
     category: "Product design",
-    role: "Product designer",
+    role: "Product designer, in a team of five",
     year: "2024",
-    research: "How people fidget and what calms them",
-    made: "Stitched draft, templates, kit and packaging ideas",
+    research: "A survey on fidgeting, talks with an NGO, empathy maps",
+    made: "Patterns, kit, pouch and a stitched prototype",
     line: "A pocket cross-stitch kit that turns fidgeting into slow breathing.",
     field: "#f6f1eb",
     ink: "#241713",
     accent: "#3f9a2f",
+    mark: { src: "/marks/cridget.webp", w: 900, h: 832 },
     hero: pic(
-      "cridget/01-hero.jpg",
-      "Illustration of a brown satchel with cross-stitched bear, star and egg charms beside the Cridget logo",
+      "cridget/hero.webp",
+      "Illustration of a brown satchel with cross-stitched bear, star and egg charms hanging from it",
+      undefined,
+      2000,
+      1125,
     ),
     lens: "/lens/cridget.webp",
     story: [
       {
         heading: "Restless hands need a better job",
         text: [
-          "Scrolling makes overstimulation worse, and many calming tools are too noisy or awkward for a classroom or a commute. Cridget is for people with ADHD, anxiety or psychomotor agitation who want something tactile, discreet and grown-up.",
+          "Scrolling makes overstimulation worse, and many calming tools are too noisy or awkward for a classroom or a commute. Cridget is for people with ADHD, autism or anxiety who need to fidget and want something tactile, discreet and grown-up.",
         ],
         pairs: [
           { from: "People fidget with whatever is near", to: "The whole kit fits in a pouch, so it can be the thing that is near." },
@@ -297,41 +307,118 @@ export const projects: Project[] = [
         ],
         pictures: [
           pic(
-            "cridget/03-kit-components.jpg",
-            "Drawing of the kit: fabric, four skeins of floss, scissors, needle and pouch, next to a photograph of the first stitched draft",
-            "The kit, and the first stitched draft.",
+            "cridget/kit.webp",
+            "A green dinosaur stitched on white cloth, with green, yellow and black thread, scissors, a needle and a woven pouch",
+            "The finished kit: cloth, thread, needle, scissors and a pouch.",
+            800,
+            800,
+          ),
+          pic(
+            "cridget/first-stitch.webp",
+            "Hands trimming a thread on a small brown bear stitched onto white cloth",
+            "Finishing the first bear by hand.",
+            640,
+            640,
+          ),
+        ],
+      },
+      {
+        heading: "Off the screen, into the hand",
+        text: [
+          "We sketched storybooks, wearable fidgets and an app. Our jury pushed us towards something physical, so we scored three ideas out of five and the cross-stitch kit came out ahead.",
+        ],
+        scores: {
+          by: ["Desirable", "Feasible", "Viable"],
+          rows: [
+            { idea: "Portable cross-stitch kit", marks: [5, 5, 4], chosen: true },
+            { idea: "Acupuncture jewellery", marks: [4, 3, 4] },
+            { idea: "Interactive storybook", marks: [2, 5, 3] },
+          ],
+        },
+        pictures: [
+          pic(
+            "cridget/shortlist.webp",
+            "Ink sketches of a folding book, a sticker scene and a pop-up book",
+            "Storybook ideas we left behind.",
+            800,
+            450,
+          ),
+          pic(
+            "cridget/concepts.webp",
+            "Brown line sketches of a blind box, pouch, stitch grid, scissors, thread, phone charm, bag pins and keychain",
+            "The kit, and the things you could stitch with it.",
+            800,
+            565,
           ),
         ],
       },
       {
         heading: "One cross at a time",
         text: [
-          "Counted stitching has a rhythm, so I paired it with box breathing. Each cross takes a beat, and what is left at the end is visible proof of having calmed down.",
-          "The first templates were kept gender-neutral and as intuitive as I could make them, with arrows for where each colour starts.",
+          "Box breathing is four counts in, hold, out, hold. Counted stitching already has that rhythm, so each cross takes a beat, and what is left at the end is visible proof of having calmed down.",
         ],
         pictures: [
           pic(
-            "cridget/02-template-sketches.jpg",
-            "Cross-stitch templates of a spotted egg, a bear, a flame and a sweet",
-            "Template sketches: egg, bear, flame and sweet.",
+            "cridget/storyboard.webp",
+            "Storyboard of a stressed man in a meeting who takes out his kit, stitches while breathing in, holding and breathing out, and ends up calm",
+            "Overwhelmed in a meeting, he takes out the kit and stitches until he feels calm.",
+            1965,
+            1190,
           ),
         ],
       },
       {
-        heading: "Reasons to come back",
+        heading: "Patterns for anyone",
         text: [
-          "Blind-box motifs give people something to collect, single-colour designs make for an easier session, and matching pairs can be stitched by two people. The pouch keeps it all pocket-sized.",
+          "We kept the motifs gender-neutral and easy to follow, with an arrow where each colour starts. Blind-box sets give people something to collect, and matching pairs can be stitched by two.",
+        ],
+        pictures: [
+          ["egg", "Spotted egg"],
+          ["bear", "Bear"],
+          ["star", "Star"],
+          ["chick", "Chick"],
+          ["sweet", "Wrapped sweet"],
+          ["cats", "Pair of cats, one black and one white,"],
+        ].map(([name, what]) =>
+          pic(`cridget/pattern-${name}.webp`, `${what} drawn as a cross-stitch pattern on a grid`, undefined, 640, 640),
+        ),
+      },
+      {
+        heading: "Small enough to carry",
+        text: [
+          "Everything goes in one zipped pouch, with no charging, no Wi-Fi and nothing noisy. It is quiet enough for a classroom, a commute or a desk.",
         ],
         pictures: [
           pic(
-            "cridget/04-blindbox-templates.jpg",
-            "Blind-box templates including a star, a bat, several dinosaurs and one hidden design",
-            "Blind-box templates, one of them secret.",
+            "cridget/kit-drawing.webp",
+            "Drawing of a stitched caterpillar, four skeins of thread, scissors, a needle and a yellow pouch",
+            "What goes in the kit.",
+            800,
+            565,
           ),
           pic(
-            "cridget/05-couple-packaging.jpg",
-            "Paired cat and heart designs, and two hand-held pouch ideas in red and blue",
-            "Couple designs and pouch ideas.",
+            "cridget/pouches.webp",
+            "Two hands holding pouches, one flat and red, one boxy and blue",
+            "Two pouch ideas.",
+            800,
+            565,
+          ),
+        ],
+      },
+      {
+        heading: "What we made",
+        text: [
+          "We stitched the patterns ourselves and presented the working kit: a dinosaur, a bear, keychains and the pouch.",
+          "We also planned how an NGO could use it in therapy sessions, with blunt needles, reusable kits and simple notes for facilitators.",
+          "The lesson was that design does not have to be complex to help. Small, repeated actions can make real calm.",
+        ],
+        pictures: [
+          pic(
+            "cridget/kit-table.webp",
+            "A table with the stitched bear, dinosaur pieces, a keychain, green thread and fabric pouches",
+            "The finished pieces, on the day we presented them.",
+            600,
+            800,
           ),
         ],
       },
@@ -340,7 +427,7 @@ export const projects: Project[] = [
       heading: "Stitch one yourself",
       text: "Drag across the cloth, or let box breathing set the pace: one cross a second.",
     },
-    liveAfter: 1,
+    liveAfter: 2,
   },
   {
     slug: "mesut",
@@ -354,6 +441,7 @@ export const projects: Project[] = [
     field: "#b85614",
     ink: "#ffffff",
     accent: "#ffffff",
+    mark: { src: "/marks/mesut.svg", w: 750, h: 850 },
     hero: pic(
       "mesut/mesut-cutout.webp",
       "Mesüt, a tall mage in a pointed hood and torn pale cloak, holding a wooden staff with a small bell",
@@ -430,6 +518,7 @@ export const projects: Project[] = [
     field: "#141414",
     ink: "#f4efe8",
     accent: "#e79a45",
+    mark: { src: "/marks/ergoflow-station.svg", w: 824, h: 1040 },
     hero: pic(
       "ergoflow-station/01-hero-render.jpg",
       "3D render of the Ergoflow Station, a wooden drafting desk with shelves, a drawer and a lamp",
@@ -497,7 +586,7 @@ export const about = {
   statement:
     "I care about how things look, feel and work, from the overall structure down to the small details that often go unnoticed.",
   bio: [
-    "I’m a Bachelor of Design student at Delhi Technological University, graduating in 2027. I’ve worked on a student marketplace at Requesto and on branding at Krafthaus, and captained the university football team.",
+    "I’m a Bachelor of Design student at Delhi Technological University, graduating in 2027. I’ve worked on a student marketplace at Requesto and on branding at Krafthaus.",
     "I believe good design should feel effortless, intentional and human, while still having a personality of its own.",
     "Alongside my studies I’m always trying new mediums and building things that challenge me, teach me something or simply make me curious.",
   ],
@@ -519,12 +608,6 @@ export const about = {
       what: "Graphic and brand design intern",
       where: "Krafthaus Design Studio",
       note: "Branding, social media and campaign layouts alongside the senior designers.",
-    },
-    {
-      when: "Mar to Nov 2024",
-      what: "Football captain",
-      where: "DTU football team",
-      note: "Led training, match preparation and on-field strategy for the university side.",
     },
   ],
   tools: [
@@ -572,18 +655,6 @@ export const resume = {
         "Created marketing assets and digital designs aligned with client goals.",
         "Collaborated with senior designers to deliver polished, client-ready design work.",
         "Supported ideation, typography exploration and layout design for campaigns.",
-      ],
-    },
-  ],
-  leadership: [
-    {
-      what: "Football captain",
-      where: "Delhi Technological University football team",
-      when: "Mar to Nov 2024",
-      did: [
-        "Led the university team through structured training sessions, match preparation and tournaments.",
-        "Managed on-field strategy, team coordination and decision-making in high-pressure games.",
-        "Worked closely with coaches to plan practice routines, fitness development and tactical gameplay.",
       ],
     },
   ],

@@ -117,7 +117,7 @@ export function Hero() {
                 ))}
                 <image
                   ref={through}
-                  href={first.hero.src}
+                  href={`/marks/${first.slug}-scene.svg`}
                   preserveAspectRatio="xMidYMid slice"
                   style={{ opacity: 0 }}
                 />
